@@ -1,0 +1,37 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+.env/
+
+# Django stuff
+*.log
+local_settings.py
+
+# Database (keep if you want to version initial schema)
+db.sqlite3
+
+# Media/static (uncomment if you add collected/static or user uploads)
+# media/
+# staticfiles/
+
+# IDE/editor
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# Coverage / test reports
+htmlcov/
+.coverage*
+.pytest_cache/
+
+# Migrations cache (keep actual migration files)
+*.pot
+
+# Environment variables
+.env.*

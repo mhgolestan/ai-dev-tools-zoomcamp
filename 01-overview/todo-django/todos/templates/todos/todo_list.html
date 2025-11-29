@@ -1,0 +1,32 @@
+{% extends 'todos/base.html' %}
+{% block content %}
+<h2>Todos</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Due</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for todo in todos %}
+        <tr>
+            <td class="{% if todo.resolved %}resolved{% endif %}">{{ todo.title }}</td>
+            <td>{{ todo.due_date|default:'-' }}</td>
+            <td>
+                {% if todo.resolved %}<span class="badge resolved">Resolved</span>{% else %}<span class="badge">Open</span>{% endif %}
+            </td>
+            <td>
+                <a href="{% url 'todo_edit' todo.pk %}">Edit</a>
+                <a href="{% url 'todo_delete' todo.pk %}">Delete</a>
+                <a href="{% url 'todo_toggle' todo.pk %}">{% if todo.resolved %}Unresolve{% else %}Resolve{% endif %}</a>
+            </td>
+        </tr>
+    {% empty %}
+        <tr><td colspan="4">No todos yet.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
